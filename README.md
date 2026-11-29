@@ -56,14 +56,22 @@ Some examples:
         > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
 1. Your page will be published at `https://USERNAME.github.io`.
 
-## Debug Locally
+## Build and preview locally
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+The verified environment is **x86_64 Linux (WSL 2)**, **Ruby 3.2.3**, and **Bundler 2.4.19**, with RubyGems, GCC, and Make installed. If your Ruby version manager selects Ruby 3.0.6 from `.ruby-version`, explicitly activate Ruby 3.2.3 to reproduce this build. The commands select Bundler 2.4.19 explicitly because the lockfile records 2.2.19.
+
+From the repository root:
+
+```bash
+ruby -v
+gem install bundler -v 2.4.19
+BUNDLE_FROZEN=true bundle _2.4.19_ install
+BUNDLE_FROZEN=true bundle _2.4.19_ exec jekyll build
+```
+
+The build writes `_site/index.html`. Allow access to RubyGems for dependency installation and GitHub for the Jekyll metadata plugin. The build was verified without a GitHub API token.
+
+For live preview, run `BUNDLE_FROZEN=true bundle _2.4.19_ exec jekyll serve --livereload` and open <http://127.0.0.1:4000>. Restart the server after editing `_config.yml`. If your Linux distribution names Bundler `bundle3.2`, use that in place of `bundle`.
 
 # Acknowledges
 

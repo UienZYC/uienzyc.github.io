@@ -52,13 +52,22 @@ AcadHomepage
 1. 将你的主页内容添加到 [_pages/about.md](../_pages/about.md).
 1. 你的主页将会被部署到`https://USERNAME.github.io`.
 
-## 本地调试
+## 本地构建与预览
 
-1. 使用`git clone`将本项目克隆到本地。
-1. 安装Jekyll的构建环境，包括`Ruby`、`RubyGems`、`GCC`和`Make`。可参考[该教程](https://jekyllrb.com/docs/installation/#requirements)。
-1. 运行 `bash run_server.sh` 来启动Jekyll实时重载服务器。
-1. 在浏览器里打开 [http://127.0.0.1:4000](http://127.0.0.1:4000)。如果你修改了网页的源码，服务器会自动重新编译并刷新页面。
-1. 当你修改完毕你的页面以后, 使用`git`命令，`commit`你的改动并`push`到你的github仓库中。
+已验证的环境为 **x86_64 Linux（WSL 2）**、**Ruby 3.2.3** 和 **Bundler 2.4.19**，并安装了 RubyGems、GCC 和 Make。如果版本管理器根据 `.ruby-version` 自动选中 Ruby 3.0.6，请先手动切换到 3.2.3。锁文件记录的是 Bundler 2.2.19，以下命令显式选择已验证的 2.4.19。
+
+在仓库根目录执行：
+
+```bash
+ruby -v
+gem install bundler -v 2.4.19
+BUNDLE_FROZEN=true bundle _2.4.19_ install
+BUNDLE_FROZEN=true bundle _2.4.19_ exec jekyll build
+```
+
+构建入口文件为 `_site/index.html`。安装依赖需要访问 RubyGems，Jekyll 的元数据插件构建时会访问 GitHub。实测无需配置 GitHub API token。
+
+实时预览时，运行 `BUNDLE_FROZEN=true bundle _2.4.19_ exec jekyll serve --livereload`，然后打开 <http://127.0.0.1:4000>。修改 `_config.yml` 后需重启预览。若系统提供的命令名是 `bundle3.2`，将命令里的 `bundle` 替换成 `bundle3.2`。
 
 # Acknowledges
 
