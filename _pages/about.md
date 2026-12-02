@@ -76,7 +76,7 @@ I aim to pursue a PhD in mechanical engineering, with a focus on intelligent and
     </div>
     <div class="education-card__content">
       <p class="education-card__dates">2024.09 - Present</p>
-      <h3 class="education-card__degree">M.S. in Mechanical Engineering</h3>
+      <h3 class="education-card__degree">M.Eng. in Mechanical Engineering</h3>
       <p class="education-card__school"><a href="https://www.hitsz.edu.cn/">Harbin Institute of Technology, Shenzhen</a></p>
     </div>
   </div>
@@ -86,7 +86,7 @@ I aim to pursue a PhD in mechanical engineering, with a focus on intelligent and
     </div>
     <div class="education-card__content">
       <p class="education-card__dates">2020.08 - 2024.06</p>
-      <h3 class="education-card__degree">B.S. in Mechanical Engineering</h3>
+      <h3 class="education-card__degree">B.Eng. in Mechanical Engineering</h3>
       <p class="education-card__school"><a href="https://www.xjtu.edu.cn/">Xi'an Jiaotong University</a></p>
     </div>
   </div>
